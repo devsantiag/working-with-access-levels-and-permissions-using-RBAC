@@ -1,48 +1,72 @@
-# working-with-access-levels-and-permissions-using-RBAC
-🛢️ - A study project focused on **Role-Based Access Control (RBAC)**. Its primary goal is to explore and understand access control mechanisms, user permissions, and role management using SQL and other database-related technologies.
+# Acme CRM — ambiente de desenvolvimento
 
+Base de front-end React + Vite + TypeScript e estrutura de backend Node.js +
+Express + TypeScript, com as dependências para PostgreSQL (`pg`) instaladas.
 
-# 🔐 RBAC & Database Access Control
+O backend está intencionalmente vazio: não há pool de conexões, rotas
+funcionais, consultas SQL, integração com o React ou inicialização de servidor.
+Os arquivos de `backend/src/` são pontos de partida para implementação manual.
 
-### Role-Based Access Control | SQL | Database Security
+## Requisitos
 
-## Overview
+- Node.js 20.19+ ou 22.12+
+- npm
+- PostgreSQL (necessário somente quando a conexão for implementada)
 
-This repository is dedicated to studying and implementing **Role-Based Access Control (RBAC)** concepts, focusing on database security, permission management, and access control mechanisms.
+## Front-end
 
-The project aims to explore how roles, users, and permissions can be structured and managed through SQL and other database-related technologies.
+Na raiz do projeto:
 
-## Objectives
+```powershell
+npm install
+npm run dev
+```
 
-- Understand the fundamentals of Role-Based Access Control (RBAC).
-- Implement role and permission management using SQL.
-- Explore database security principles and access restrictions.
-- Study user authentication and authorization mechanisms.
-- Understand how access control policies are structured within relational databases.
+Scripts disponíveis: `npm run dev`, `npm run build`, `npm run lint` e
+`npm run preview`.
 
-## Technologies & Concepts
+## Backend
 
-- **SQL** — Database queries and permission management.
-- **RBAC** — Role-based authorization.
-- **Relational Databases** — Data organization and access management.
-- **Database Security** — Access restrictions and privilege management.
+Dentro de `backend/`, instale as dependências:
 
-## Project Structure
+```powershell
+cd backend
+npm install
+```
 
-The repository is organized to document practical exercises, implementations, and technical research related to database access control.
+O backend inclui scripts básicos para desenvolvimento e TypeScript:
 
-## Project Status
+- `npm run dev` observa `src/server.ts`, sem iniciar um servidor HTTP.
+- `npm run typecheck` verifica os tipos.
+- `npm run build` compila os arquivos TypeScript.
+- `npm start` executa o arquivo compilado, que permanece sem servidor ativo.
 
-**In Development**
+## Ambiente PostgreSQL
 
-This is an ongoing learning project. Its structure and implementations may evolve as new concepts and technologies are explored.
+`backend/.env.example` documenta os nomes das variáveis de ambiente. O arquivo
+local `backend/.env` está ignorado pelo Git e contém somente valores de exemplo.
+Substitua-os localmente quando decidir implementar a conexão. Nenhuma conexão
+ou consulta ao PostgreSQL está configurada neste ambiente.
 
-## Disclaimer
+## Estrutura
 
-This repository is intended for educational and research purposes. It is not designed to be used as a production-ready access control solution.
+```text
+backend/
+├── src/
+│   ├── config/
+│   ├── routes/
+│   ├── controllers/
+│   ├── services/
+│   ├── middlewares/
+│   ├── types/
+│   ├── app.ts
+│   └── server.ts
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+└── tsconfig.json
+```
 
----
-
-<p align="center">
-  <sub>Developed for educational purposes | Database Security & Access Control</sub>
-</p>
+O front-end existente foi mantido; não há serviço React configurado para
+consumir a API.
